@@ -148,6 +148,30 @@ footer.upd{font-size:.72rem;text-align:left}
 .frozen-note{margin:0;font-size:.88rem;color:var(--muted);font-style:italic}
 .unit.frozen .unit-head{border-bottom-style:dashed}
 .unit.frozen .days{opacity:.6;filter:grayscale(.35)}
+.hd-right{display:flex;align-items:center;gap:18px;flex-shrink:0}
+.who{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 4px;line-height:1.15}
+.who b{display:block;font-size:.86rem}.who small{font-size:.72rem;color:var(--muted)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;font-size:.82rem}
+.av-ed{background:var(--u2)}.av-vw{background:#7d8781}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.notify{position:fixed;right:20px;bottom:20px;z-index:40;width:340px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.notify p{margin:0;font-size:.85rem;color:var(--muted)}
+.nt-st.ok{color:var(--u1)}.nt-st.warn{color:#9a4a12}.nt-st.busy{color:var(--muted)}
+.nt-a[hidden],.nt-resend[hidden]{display:none!important}
+.nt-h{display:flex;align-items:center;gap:8px}.nt-h b{flex:1;font-size:.95rem}
+.nt-h button,.newbar button{border:0;background:transparent;font-size:1.2rem;line-height:1;color:var(--muted);cursor:pointer}
+.nt-dot,.nb-dot{width:8px;height:8px;border-radius:50%;background:var(--u1);flex-shrink:0}
+.nt-a{display:flex;gap:8px;flex-wrap:wrap}
+.newbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;background:var(--u1-soft);border:1px solid color-mix(in srgb,var(--u1) 30%,transparent);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.newbar .nb-l{display:flex;gap:6px;flex-wrap:wrap}
+.newbar a{color:var(--u1);font-weight:600;background:var(--surface);border-radius:999px;padding:1px 10px;text-decoration:none}
+.newbar button{margin-left:auto}
+.day.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}}
+.day{scroll-margin-top:80px}
+@media (max-width:640px){.hd-right{width:100%;justify-content:space-between}}
+@media print{.notify,.newbar,.who{display:none!important}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
 .legend .sw{display:inline-block;font-family:var(--f-mono);font-size:.72rem;border-radius:4px;padding:1px 6px;margin-inline-end:6px;direction:ltr}
 </style>
@@ -248,17 +272,70 @@ footer.upd{font-size:.72rem;text-align:left}
  .cut{display:none!important}
  .tag-over{display:none} .day.overdue{--c:var(--uc);--soft:var(--done-soft)}
 }
+.hd h1{font-size:clamp(1.5rem,2.6vw,2.05rem)!important}
+.hd-right{display:flex;align-items:center;gap:18px;flex-shrink:0}
+.daylink{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:var(--c);opacity:0;transition:opacity .15s;margin-right:auto;margin-left:4px}
+.daylink svg{width:14px;height:14px}
+.day:hover .daylink,.daylink:focus-visible{opacity:.8}
+.day-top b+.daylink{}
+.day-top{gap:6px!important}
+@media print{.daylink{display:none}}
+.user{position:relative}
+.user-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer;font:inherit;color:var(--ink)}
+.user-btn:hover{border-color:var(--muted)}
+.user-btn:focus-visible,.u-opt:focus-visible{outline:2px solid var(--u2);outline-offset:2px}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0}
+.av-viewer{background:#7d8781}.av-editor{background:var(--u2)}
+.av.big{width:44px;height:44px;font-size:1.1rem}
+.un{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.un b{font-size:.88rem}.un small{font-size:.72rem;color:var(--muted)}
+.user-btn .cv{width:14px;height:14px;color:var(--muted)}
+.user-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:6px;min-width:230px;display:flex;flex-direction:column;gap:2px}
+.u-opt{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:8px;padding:8px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.u-opt:hover{background:var(--bg)}
+.u-opt[aria-checked="true"]{background:var(--u2-soft)}
+.u-opt .lk{width:14px;height:14px;margin-left:auto;color:var(--muted)}
+.save-bar{position:fixed;left:20px;bottom:20px;z-index:35;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:9px 10px 9px 16px;font-size:.88rem;max-width:calc(100vw - 32px);flex-wrap:wrap}
+.save-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--prob)}
+.btn.sm{padding:5px 10px;font-size:.82rem}
+.pin-dlg{position:fixed;inset:0;z-index:50;background:rgba(15,20,18,.38);display:grid;place-items:center;padding:16px}
+.pin-box{background:var(--surface);border-radius:14px;padding:22px 22px 18px;width:320px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pin-box p{margin:0;font-size:.86rem;color:var(--muted)}
+.pin-box input{width:100%;text-align:center;font:inherit;font-size:1.3rem;letter-spacing:.4em;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px;background:var(--bg);color:var(--ink)}
+.pin-box input:focus{outline:2px solid var(--u2);outline-offset:1px}
+.pin-err{min-height:1.1em;font-size:.8rem;color:#b4432f}
+.pin-act{display:flex;gap:8px;width:100%}.pin-act .btn{flex:1}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.today-ic{display:inline-flex;align-items:center;gap:5px;color:var(--c);font-size:.78rem;font-weight:700;position:relative}
+.today-ic svg{width:22px;height:22px}
+.today-ic .pulse{width:7px;height:7px;border-radius:50%;background:var(--c);position:relative}
+.today-ic .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.day.today{outline:0!important;box-shadow:0 0 0 2px var(--c),0 8px 22px color-mix(in srgb,var(--c) 18%,transparent)}
+.day.today .day-top{background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+body:not(.is-editor) .chk-empty{display:none}
+@media (max-width:640px){.hd-right{width:100%;justify-content:space-between}.un small{display:none}}
+@media print{.user,.save-bar,.pin-dlg{display:none!important}.today-ic{display:none}.day.today{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.toolbar,.collapse,.tip{display:none!important}.unit[hidden],.day[hidden]{display:block!important}.day li[hidden]{display:grid!important}.chk-empty,.tag-today{display:none}.day.today{outline:0}}
 </style>
 <div class="wrap" dir="ltr" lang="en">
 
+<div class="notify" id="notify" hidden role="status"><div class="nt-h"><span class="nt-dot"></span><b class="nt-t"></b><button type="button" id="ntClose" aria-label="Close">×</button></div><p class="nt-st"></p><button type="button" class="btn ghost nt-resend" hidden>Send again</button><div class="nt-a"><a class="btn" id="ntMail" href="#" target="_blank" rel="noopener">Email manager</a><button type="button" class="btn ghost" id="ntCopy">Copy day link</button></div></div>
+<div class="newbar" id="newBar" hidden role="status"><span class="nb-dot"></span><span class="nb-t"></span><span class="nb-l"></span><button type="button" id="nbClose" aria-label="Dismiss">×</button></div>
 <header class="hd">
   <h1 class="en-h">CS Foundations: Script Production Roadmap</h1>
+  <div class="hd-right"><div class="user"><button type="button" class="user-btn" id="userBtn" aria-haspopup="menu" aria-expanded="false"></button>
+<div class="user-menu" id="userMenu" role="menu" hidden>
+<button type="button" class="u-opt" role="menuitemradio" data-role="viewer"><span class="av av-viewer">V</span><span class="un"><b>Viewer</b><small>Read only</small></span></button>
+<button type="button" class="u-opt" role="menuitemradio" data-role="editor"><span class="av av-editor">Z</span><span class="un"><b>Zahra</b><small>Editor · PIN required</small></span><svg class="lk" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div></div>
   <div class="overall" aria-label="Overall progress">
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring" id="ring"/></svg>
     <div><b class="num" id="pct">—</b><span>Complete</span></div>
   </div>
+</div>
 </header>
 
 <section class="stats" aria-label="Summary">
@@ -360,7 +437,10 @@ footer.upd{font-size:.72rem;text-align:left}
 
 </div>
 
+<div class="save-bar" id="saveBar" hidden role="region" aria-label="Unsaved changes"><span class="dot"></span><span id="saveN"></span><button type="button" class="btn ghost sm" id="discardBtn">Discard</button><button type="button" class="btn sm" id="saveBtn">Save updated file</button></div>
+<div class="pin-dlg" id="pinDlg" hidden><form class="pin-box" id="pinForm" role="dialog" aria-modal="true" aria-labelledby="pinT"><span class="av av-editor big">Z</span><b id="pinT">Sign in as Zahra</b><p>Enter your PIN to edit Done marks.</p><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN"><span class="pin-err" id="pinErr" role="alert"></span><div class="pin-act"><button type="button" class="btn ghost" id="pinCancel">Cancel</button><button type="submit" class="btn">Unlock</button></div></form></div>
 <script>
+const SRC="<!doctype html>\n"+document.documentElement.outerHTML;
 const DONE=[
  ["Sun, Nov 22",[["M4·1","What Is Data Representation?"],["M4·2","Why Do Computers Use Binary?"],["M4·3","Electricity: High and Low States"],["M4·4","From Physical Signals to Digital Representation"],["M4·5","What Is a Bit?"]]],
  ["Mon, Nov 23",[["M4·6","What Is a Byte?"],["M4·7","Units of Memory: KB, MB, GB, TB"],["M4·8","Bit Combinations"],["M4·9","How Computers Represent Characters"],["M4·10","How Computers Represent Images"]]]
@@ -424,7 +504,7 @@ function li(it,kind){
 }
 function card(d,items,kind){
   const key=keyOf(d); DAYCOUNT[key]=items.length;
-  return `<article class="day" data-key="${key}"><div class="day-top"><b>${esc(fmt(d))}</b><span class="slot"></span></div><ol>${items.map(i=>li(i[0],i[1]||kind)).join("")}</ol></article>`;
+  return `<article class="day" id="day-${key}" data-key="${key}"><div class="day-top"><b>${esc(fmt(d))}</b><span class="slot"></span></div><ol>${items.map(i=>li(i[0],i[1]||kind)).join("")}</ol></article>`;
 }
 /* Unit 1, part one: Nov 7 to Nov 25 as planned */
 let pi=0; let html=PAST_PLAN.map(([day,n])=>{const it=PAST.slice(pi,pi+n); pi+=n; return card(new Date(2026,10,day),it.map(x=>[x]),"u1");}).join("");
@@ -465,10 +545,15 @@ placeMark();
 document.getElementById("endDate").textContent=e[1].toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 
 const BASE_DONE=["2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25"];
-const LS="csf-roadmap-done-v1";
-function loadDone(){try{const v=JSON.parse(localStorage.getItem(LS));if(Array.isArray(v))return new Set(v);}catch(e){}return new Set(BASE_DONE);}
-function saveDone(){try{localStorage.setItem(LS,JSON.stringify([...doneSet]));}catch(e){}}
+const LS="csf-roadmap-edit-v2", ROLE_KEY="csf-roadmap-role", SIG=BASE_DONE.join(",");
+const PIN_HASH=927074867185697;
+function cyrb53(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+let role="viewer"; try{if(localStorage.getItem(ROLE_KEY)==="editor")role="editor";}catch(e){}
+const isEd=()=>role==="editor";
+function loadDone(){if(!isEd())return new Set(BASE_DONE);try{const v=JSON.parse(localStorage.getItem(LS));if(v&&v.sig===SIG&&Array.isArray(v.done))return new Set(v.done);}catch(e){}return new Set(BASE_DONE);}
+function saveDone(){if(!isEd())return;try{localStorage.setItem(LS,JSON.stringify({sig:SIG,done:[...doneSet]}));}catch(e){}}
 let doneSet=loadDone();
+const TODAY_IC=(()=>{const d=new Date().getDate();return `<span class="today-ic" title="Today"><span class="pulse" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.6h17" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v3.8M16 3v3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><text x="12" y="17.9" text-anchor="middle" font-size="7.6" font-weight="700" font-family="Inter,system-ui,sans-serif" fill="currentColor">${d}</text></svg><span class="today-tx">Today</span></span>`;})();
 const CHK=`<svg class="chk" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const todayKey=keyOf(new Date());
 function animateNum(el,to){const from=+el.textContent||0;if(from===to){el.textContent=to;return;}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/450);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
@@ -479,10 +564,10 @@ function paint(){
     if(done) n+=DAYCOUNT[k];
     el.classList.toggle("is-done",done);
     el.classList.toggle("today",k===todayKey);
-    el.querySelector(".slot").innerHTML=(k===todayKey?`<span class="tag-today">Today</span>`:"")+(done?CHK:`<span class="chk-empty" aria-hidden="true"></span>`);
+    el.querySelector(".slot").innerHTML=(k===todayKey?TODAY_IC:"")+(done?CHK:`<span class="chk-empty" aria-hidden="true"></span>`);
     const top=el.querySelector(".day-top");
-    top.classList.add("tap"); top.tabIndex=0; top.setAttribute("role","button"); top.setAttribute("aria-pressed",String(done));
-    top.title=done?"Click to mark as not done":"Click to mark as done";
+    if(isEd()){top.classList.add("tap"); top.tabIndex=0; top.setAttribute("role","button"); top.setAttribute("aria-pressed",String(done)); top.title=done?"Click to mark as not done":"Click to mark as done";}
+    else{top.classList.remove("tap"); top.removeAttribute("tabindex"); top.removeAttribute("role"); top.removeAttribute("aria-pressed"); top.removeAttribute("title");}
   });
   animateNum(document.getElementById("sDone"),n);
   animateNum(document.getElementById("sLeft"),TOTAL-n);
@@ -491,7 +576,7 @@ function paint(){
   document.querySelectorAll(".tl-prog .pg").forEach(pg=>{let t=0,d=0;document.querySelectorAll("#"+pg.dataset.u+" article[data-key]").forEach(el=>{t+=DAYCOUNT[el.dataset.key];if(doneSet.has(el.dataset.key))d+=DAYCOUNT[el.dataset.key];});const p=t?d/t*100:0;pg.firstElementChild.style.width=p+"%";pg.dataset.tip=Math.round(p)+"% done · "+d+"/"+t+" scripts";});
   document.querySelectorAll(".unit[id]").forEach(sec=>{let t=0,d=0;sec.querySelectorAll("article[data-key]").forEach(el=>{t+=DAYCOUNT[el.dataset.key];if(doneSet.has(el.dataset.key))d+=DAYCOUNT[el.dataset.key];});const b=sec.querySelector(".u-prog");if(b)b.textContent=Math.round(t?d/t*100:0)+"% done";});
 }
-function toggle(top){const k=top.closest("article").dataset.key;if(doneSet.has(k))doneSet.delete(k);else doneSet.add(k);saveDone();paint();const a=top.closest("article");a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");}
+function toggle(top){if(!isEd())return;const k=top.closest("article").dataset.key;if(doneSet.has(k))doneSet.delete(k);else doneSet.add(k);saveDone();paint();const a=top.closest("article");a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");}
 document.addEventListener("click",e=>{const top=e.target.closest("article[data-key] .day-top");if(top)toggle(top);});
 document.addEventListener("keydown",e=>{const top=e.target.closest?.("article[data-key] .day-top");if(top&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(top);}});
 
@@ -556,8 +641,8 @@ function focusPaint(){
   const nx=days.find(a=>!doneSet.has(a.dataset.key)), box=document.getElementById("fNext");
   if(!nx){box.innerHTML=`<p class="f-empty">Everything is done.</p>`;return;}
   const k=nx.dataset.key, items=[...nx.querySelectorAll("li")].map(li=>`<li class="${li.className}">${li.innerHTML}</li>`).join("");
-  box.innerHTML=`<div class="f-row"><b>${prettyDay(k)}</b>${k===todayKey?'<span class="tag-today">Today</span>':k<todayKey?'<span class="tag-over">Overdue</span>':''}</div><ol class="f-list">${items}</ol><div class="f-act"><button type="button" class="btn" id="fDone">Mark done</button><button type="button" class="btn ghost" id="fGo">Show in plan</button></div>`;
-  document.getElementById("fDone").onclick=()=>{doneSet.add(k);saveDone();paint();applyFilters();toast("Marked "+prettyDay(k)+" as done");};
+  box.innerHTML=`<div class="f-row"><b>${prettyDay(k)}</b>${k===todayKey?TODAY_IC:k<todayKey?'<span class="tag-over">Overdue</span>':''}</div><ol class="f-list">${items}</ol><div class="f-act">${isEd()?'<button type="button" class="btn" id="fDone">Mark done</button>':''}<button type="button" class="btn ghost" id="fGo">Show in plan</button></div>`;
+  if(isEd())document.getElementById("fDone").onclick=()=>{doneSet.add(k);saveDone();paint();applyFilters();toast("Marked "+prettyDay(k)+" as done");};
   document.getElementById("fGo").onclick=()=>goTo(nx);
 }
 function goTo(el){el.hidden=false;const u=el.closest(".unit");u.hidden=false;u.classList.remove("collapsed");el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
@@ -566,7 +651,7 @@ const _paint=paint; paint=function(){_paint();focusPaint();};
 /* toast */
 const toastEl=document.createElement("div");toastEl.className="toast";toastEl.setAttribute("role","status");document.body.appendChild(toastEl);
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2200);}
-const _toggle=toggle; toggle=function(top){_toggle(top);const k=top.closest("article").dataset.key;toast((doneSet.has(k)?"Marked done: ":"Marked not done: ")+prettyDay(k));};
+const _toggle=toggle; toggle=function(top){if(!isEd())return;_toggle(top);{const kk=top.closest("article").dataset.key;if(doneSet.has(kk))showNotify(kk);}const k=top.closest("article").dataset.key;toast((doneSet.has(k)?"Marked done: ":"Marked not done: ")+prettyDay(k));};
 
 /* copy status summary */
 document.getElementById("copySum").addEventListener("click",async()=>{
@@ -595,6 +680,79 @@ document.addEventListener("keydown",e=>{
 document.getElementById("keysBtn").addEventListener("click",()=>{const h=document.getElementById("keys");h.hidden=!h.hidden;});
 document.getElementById("keysClose").addEventListener("click",()=>{document.getElementById("keys").hidden=true;});
 paint();
+
+/* ---------- users & access ---------- */
+const USERS={viewer:{name:"Viewer",init:"V",desc:"Read only"},editor:{name:"Zahra",init:"Z",desc:"Editor"}};
+function renderUser(){
+  const u=USERS[role]; const b=document.getElementById("userBtn");
+  b.innerHTML=`<span class="av av-${role}">${u.init}</span><span class="un"><b>${u.name}</b><small>${u.desc}</small></span><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  document.body.classList.toggle("is-editor",isEd());
+  document.querySelectorAll(".u-opt").forEach(o=>o.setAttribute("aria-checked",String(o.dataset.role===role)));
+  updateDirty();
+}
+function setRole(r){role=r;try{localStorage.setItem(ROLE_KEY,r);}catch(e){}doneSet=loadDone();renderUser();paint();applyFilters();toast(r==="editor"?"Editing as Zahra":"Viewing in read-only mode");}
+const menu=document.getElementById("userMenu");
+document.getElementById("userBtn").addEventListener("click",e=>{e.stopPropagation();menu.hidden=!menu.hidden;document.getElementById("userBtn").setAttribute("aria-expanded",String(!menu.hidden));});
+document.addEventListener("click",e=>{if(!e.target.closest("#userMenu,#userBtn"))menu.hidden=true;});
+document.querySelectorAll(".u-opt").forEach(o=>o.addEventListener("click",()=>{menu.hidden=true;if(o.dataset.role===role)return;if(o.dataset.role==="viewer")setRole("viewer");else openPin();}));
+const pinDlg=document.getElementById("pinDlg"), pinIn=document.getElementById("pinIn"), pinErr=document.getElementById("pinErr");
+function openPin(){pinDlg.hidden=false;pinErr.textContent="";pinIn.value="";setTimeout(()=>pinIn.focus(),30);}
+function closePin(){pinDlg.hidden=true;}
+document.getElementById("pinCancel").addEventListener("click",closePin);
+pinDlg.addEventListener("click",e=>{if(e.target===pinDlg)closePin();});
+document.getElementById("pinForm").addEventListener("submit",e=>{e.preventDefault();if(cyrb53(pinIn.value.trim())===PIN_HASH){closePin();setRole("editor");}else{pinErr.textContent="Wrong PIN";pinIn.select();pinDlg.querySelector(".pin-box").classList.remove("shake");void pinDlg.offsetWidth;pinDlg.querySelector(".pin-box").classList.add("shake");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!pinDlg.hidden)closePin();menu.hidden=true;}});
+
+/* unsaved changes + save updated file */
+function changes(){const base=new Set(BASE_DONE);let n=0;doneSet.forEach(k=>{if(!base.has(k))n++;});base.forEach(k=>{if(!doneSet.has(k))n++;});return n;}
+function updateDirty(){const bar=document.getElementById("saveBar");if(!bar)return;const n=changes();bar.hidden=!(isEd()&&n>0);document.getElementById("saveN").textContent=n+(n===1?" day changed":" days changed")+" since this file was saved";}
+document.getElementById("saveBtn").addEventListener("click",()=>{
+  const sorted=[...doneSet].sort();
+  const out=SRC.replace(/const BASE_DONE=\[[^\]]*\];/,"const BASE_DONE="+JSON.stringify(sorted)+";");
+  const blob=new Blob([out],{type:"text/html"}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="CS Foundations - Script Production Roadmap.html"; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  toast("Updated file downloaded. Send this one.");
+});
+document.getElementById("discardBtn").addEventListener("click",()=>{doneSet=new Set(BASE_DONE);saveDone();paint();applyFilters();toast("Changes discarded");});
+const _p2=paint; paint=function(){_p2();updateDirty();};
+renderUser(); paint(); applyFilters();
+
+/* ---------- deep links, notify manager, what's new ---------- */
+const MANAGER_EMAIL="habashy1989@gmail.com";
+const pageBase=()=>/^https?:/.test(location.protocol)?location.origin+location.pathname:"";
+function dayLink(k){const b=pageBase();return b?b+"#day-"+k:"";}
+function jumpToHash(){const m=/^#?(?:day-)?(\d{4}-\d{2}-\d{2})$/.exec(decodeURIComponent(location.hash||""));if(!m)return;const el=document.getElementById("day-"+m[1]);if(el)setTimeout(()=>goTo(el),250);}
+addEventListener("hashchange",jumpToHash);
+function showNotify(k){
+  const n=DAYCOUNT[k], done=[...doneSet].reduce((a,x)=>a+(DAYCOUNT[x]||0),0), pc=Math.round(done/TOTAL*100), link=dayLink(k);
+  const items=[...document.querySelectorAll("#day-"+k+" li")].map(li=>"• "+li.querySelector(".k").textContent+"  "+li.querySelector(".t").textContent);
+  const subject="Delivered: "+prettyDay(k)+" ("+n+(n===1?" script)":" scripts)");
+  const body=["Hi,","","Today's scripts are delivered and marked Done:","",...items,"","Progress: "+pc+"% ("+done+"/"+TOTAL+" scripts)",link?"Open this day in the roadmap: "+link:"The updated roadmap file is attached.","","Zahra"].join("\n");
+  const box=document.getElementById("notify");
+  box.querySelector(".nt-t").textContent=prettyDay(k)+" marked Done";
+  const st=box.querySelector(".nt-st"); st.className="nt-st"; st.textContent=link?"Email the manager. The message is ready, with a direct link to this day.":"Email the manager. Attach the updated file after you save it.";
+  box.querySelector(".nt-resend").hidden=true; box.querySelector(".nt-a").hidden=false;
+  box.querySelector("#ntMail").href="mailto:"+MANAGER_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  const cp=box.querySelector("#ntCopy"); cp.hidden=!link; cp.textContent="Copy day link";
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent="Link copied";}catch(e){cp.textContent="Copy failed";}};
+  box.hidden=false;
+}
+document.getElementById("ntClose").addEventListener("click",()=>{document.getElementById("notify").hidden=true;});
+function whatsNew(){
+  if(isEd())return;
+  const KEY="csf-seen-v1"; let seen=null; try{seen=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  const now=[...BASE_DONE].sort(); try{localStorage.setItem(KEY,JSON.stringify(now));}catch(e){}
+  if(!Array.isArray(seen))return;
+  const fresh=now.filter(k=>!seen.includes(k)); if(!fresh.length)return;
+  const b=document.getElementById("newBar");
+  b.querySelector(".nb-t").textContent=fresh.length===1?"New delivery since your last visit:":fresh.length+" new deliveries since your last visit:";
+  b.querySelector(".nb-l").innerHTML=fresh.map(k=>`<a href="#day-${k}">${esc(prettyDay(k))}</a>`).join("");
+  b.hidden=false;
+}
+document.getElementById("nbClose").addEventListener("click",()=>{document.getElementById("newBar").hidden=true;});
+document.querySelectorAll("article[data-key] .day-top").forEach(t=>{const a=document.createElement("a");a.className="daylink";a.href="#day-"+t.closest("article").dataset.key;a.title="Link to this day";a.setAttribute("aria-label","Link to this day");a.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 003.7 0l2.2-2.2a2.6 2.6 0 00-3.7-3.7l-.9.9M9.4 6.6a2.6 2.6 0 00-3.7 0L3.5 8.8a2.6 2.6 0 003.7 3.7l.9-.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';a.addEventListener("click",e=>{e.stopPropagation();const l=dayLink(t.closest("article").dataset.key);if(l){navigator.clipboard?.writeText(l).then(()=>toast("Day link copied"),()=>{});}});t.querySelector("b").after(a);});
+whatsNew(); jumpToHash();
 </script>
 
 
